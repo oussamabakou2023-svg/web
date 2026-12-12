@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: #02030a;
+  overflow: hidden;
+  font-family: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+  color: #dfe4ee;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+canvas {
+  image-rendering: auto;
+}
+
+.title-glow {
+  text-shadow: 0 0 24px rgba(190, 205, 235, 0.35), 0 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+.menu-btn {
+  position: relative;
+  padding: 0.35rem 1.5rem;
+  font-size: 1.5rem;
+  color: #aab3c4;
+  letter-spacing: 0.02em;
+  transition: color 0.25s, text-shadow 0.25s, transform 0.25s;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.menu-btn:hover,
+.menu-btn:focus-visible {
+  color: #fff;
+  text-shadow: 0 0 14px rgba(200, 215, 255, 0.8);
+  transform: scale(1.06);
+  outline: none;
+}
+
+.fade-in {
+  animation: fadeIn 1.6s ease both;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.touch-btn {
+  width: 62px;
+  height: 62px;
+  border-radius: 9999px;
+  background: rgba(20, 24, 36, 0.55);
+  border: 1px solid rgba(190, 200, 225, 0.4);
+  color: #dfe4ee;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+.touch-btn:active {
+  background: rgba(120, 140, 190, 0.5);
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.04) translateX(0);
+  }
+  to {
+    transform: scale(1.1) translateX(-1.5%);
+  }
+}
+
+.knight-bob {
+  animation: bob 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(200, 215, 255, 0.25));
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
