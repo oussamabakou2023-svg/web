@@ -1,0 +1,31 @@
+name: Fireline test
+on:
+  push:
+    branches: ['fireline-test']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fireline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - run: npm ci
+      - name: Type check
+        run: npx tsc --noEmit
+      - run: npm run build
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node test/smoke.mjs
+      - name: Save screenshots to a branch
+        run: |
+          cd shots
+          git init -q
+          git checkout -q -b fireline-shots
+          git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm shots
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fireline-shots
