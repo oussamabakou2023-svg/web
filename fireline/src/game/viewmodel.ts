@@ -59,7 +59,7 @@ export class ViewModel {
       mesh.material = mat;
       this.owned.push(mat);
     });
-    const scale = def ? def.scale : 0.35;
+    const scale = (def ? def.scale : 0.35) * 0.8;
     const wrap = new THREE.Group();
     wrap.add(gun);
     wrap.scale.setScalar(scale);

@@ -8,10 +8,10 @@ const BUTTONS: [string, string, string][] = [
   ["crouch", "⤓", "right-44 bottom-8"],
   ["reload", "⟳", "right-44 bottom-24"],
   ["next", "🔁", "right-5 bottom-48"],
-  ["grenade", "💣", "right-28 bottom-56"],
+  ["grenade", "💣", "right-44 bottom-64"],
   ["use", "E", "right-44 bottom-44"],
-  ["buy", "🛒", "right-3 top-24"],
-  ["pause", "❚❚", "right-20 top-24"],
+  ["buy", "🛒", "right-3 top-2"],
+  ["pause", "❚❚", "right-20 top-2"],
 ];
 
 export default function Touch({ input }: { input: Input }) {

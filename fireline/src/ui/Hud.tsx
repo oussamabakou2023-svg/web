@@ -33,7 +33,7 @@ export default function Hud({ s, radar, showBoard, touch }: { s: Snapshot | null
   const gap = s ? 4 + s.spread * 500 : 6;
   return (
     <div className="pointer-events-none absolute inset-0 text-white [text-shadow:0_1px_3px_#000]">
-      <canvas ref={radar} width={180} height={180} className="absolute top-2 left-2 h-28 w-28 sm:h-44 sm:w-44" />
+      <canvas ref={radar} width={180} height={180} className={`absolute top-2 left-2 ${touch ? "h-24 w-24" : "h-28 w-28 sm:h-44 sm:w-44"}`} />
       {s && (
         <>
           {s.scoped ? (
@@ -64,7 +64,7 @@ export default function Hud({ s, radar, showBoard, touch }: { s: Snapshot | null
             )}
             {s.mode === "bomb" && <div className="text-xs">{s.alive[0]} ضد {s.alive[1]}{s.bomb === "planted" ? " • 💣" : ""}</div>}
           </div>
-          <div className="absolute top-2 right-2 space-y-1 text-xs">
+          <div className={`absolute right-2 space-y-1 text-xs ${touch ? "top-16" : "top-2"}`}>
             {s.feed.map((f) => (
               <div key={f.id} className="rounded bg-black/50 px-2 py-0.5">
                 <b className={f.killerTeam === 0 ? "text-teal-300" : "text-red-400"}>{f.killer}</b> [{f.weapon}{f.head ? " 🎯" : ""}] {f.victim}
@@ -84,7 +84,7 @@ export default function Hud({ s, radar, showBoard, touch }: { s: Snapshot | null
             </div>
           )}
           {s.dead && <div className="absolute inset-x-0 bottom-1/4 text-center font-bold">تم القضاء عليك {s.spectating && `• تشاهد ${s.spectating}`}</div>}
-          <div className={`absolute flex gap-4 text-2xl font-black ${touch ? "top-32 left-2 text-base" : "bottom-3 left-4"}`}>
+          <div className={`absolute flex gap-4 text-2xl font-black ${touch ? "top-28 left-2 text-base" : "bottom-3 left-4"}`}>
             <span className={s.hp < 30 ? "text-red-400" : ""}>✚ {s.hp}</span>
             <span>🛡 {s.armor}</span>
             <span className="text-lime-300" dir="ltr">${s.money}</span>
